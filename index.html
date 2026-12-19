@@ -1545,6 +1545,57 @@
     .btn{white-space:normal}.cashier-box>*{min-width:0}section{scroll-margin-top:100px}
     .hero__actions{gap:8px}.hero__note{margin-top:8px}.hero{padding-block:24px}
     @media(min-width:720px){.hero{padding-block:44px}.spec-strip__item{padding:16px 20px}}
+    /* 自控包独立入口，价格与文件清单使用等宽数字。 */
+    #cad-workflow-pack { padding-block: 24px 12px; }
+    #cad-workflow-pack .section-head { margin-bottom: 14px; }
+    #cad-workflow-pack h1 { font-size: clamp(24px, 4vw, 36px); text-wrap: balance; }
+    #cad-workflow-pack .tier-featured { padding: 16px 20px; }
+    .cadpack-price { margin: 0; font-weight: 700; line-height: 1.55; font-variant-numeric: tabular-nums; }
+    .cadpack-price span { white-space: nowrap; }
+    .cadpack-price strong { font: 700 1.4em/1.15 var(--font-mono); }
+    .cadpack-note { margin: 6px 0 0; font-size: 13px; color: var(--text-on-ink-muted); }
+    #cad-workflow-pack .tier-featured__actions { margin-top: 12px; flex-wrap: wrap; }
+    .cadpack-detail summary {
+      padding-block: 14px; min-height: 46px; color: var(--accent-signal-text);
+      font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .cadpack-detail .route-line { margin: 0 0 16px; }
+    .cadpack-detail .spec-strip { margin-bottom: 0; }
+    .cadpack-split { display: grid; gap: 12px; }
+    .cadpack-split article, .cadpack-boundary {
+      padding: 14px 16px; border: 1px solid var(--border-default);
+      border-radius: var(--radius-md); background: var(--bg-surface);
+    }
+    .cadpack-split h3 { margin: 0 0 8px; font-size: 16px; }
+    .cadpack-split ul { margin: 0; padding-inline-start: 1.25em; }
+    .cadpack-split li, .cadpack-boundary, .cadpack-bridge { font-size: 14px; color: var(--text-secondary); }
+    .cadpack-boundary, .cadpack-bridge { margin: 0; }
+    .cadpack-boundary { background: var(--bg-subtle); }
+    .cadpack-bridge a { color: var(--accent-signal-text); text-decoration: underline; }
+    #cad-workflow-pack .bench-table { min-width: 710px; table-layout: auto; }
+    #cad-workflow-pack .bench-table td { text-align: left; }
+    #cad-workflow-pack .bench-table th:first-child { width: 4em; }
+    #cad-workflow-pack .bench-table th:nth-child(2) { width: 30%; }
+    #cad-workflow-pack .bench-table th:last-child { width: 18%; }
+    [data-active-route="cadpack"] .src-capsule { min-height: 46px; }
+    [data-active-route="cadpack"] .bench-stamp { white-space: normal; }
+    [data-active-route="cadpack"] #cashier { padding-block: 22px 32px; }
+    [data-active-route="cadpack"] .qr-placeholder svg { display: none; }
+    [data-active-route="cadpack"] .qr-panel__memo, [data-active-route="cadpack"] [data-src-code] {
+      font-variant-numeric: tabular-nums;
+    }
+    @media (min-width: 720px) { .cadpack-split { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) {
+      #cad-workflow-pack .tier-featured__actions { flex-direction: column; }
+      #cad-workflow-pack .btn--full-mobile { width: 100%; }
+      #cad-workflow-pack .spec-strip { grid-template-columns: 1fr; }
+      #cad-workflow-pack .spec-strip__item { border: 0; border-bottom: 1px solid var(--border-ink); }
+      #cad-workflow-pack .spec-strip__item:last-child { border-bottom: 0; }
+    }
+    @media (max-width: 360px) {
+      #cad-workflow-pack { padding-block: 16px 4px; }
+      #cad-workflow-pack .tier-featured { padding: 12px; }
+    }
     </style>
 </head>
 <body>
@@ -2018,6 +2069,88 @@
     </section>
 
     
+    <section id="cad-workflow-pack" hidden>
+      <template id="cadpack-view">
+        <div class="wrap">
+          <div class="section-head">
+            <h1 class="section-title" id="cadpack-title">电气自控 AI 报价与出图工作流包 <span class="mono">v1</span></h1>
+            <p class="section-desc">预算员按清册号核量、核价，成套工程师按位号核对端子和图纸版本。AI 整理资料、交叉查漏，金额交给表格独立复算，发图前由工程师签审。</p>
+          </div>
+          <article class="tier-featured" aria-label="完整五件套价格与免费试看">
+            <p class="cadpack-price"><span>首发尝鲜价 <strong>¥99</strong></span>（前 20 名 / 首 14 天）→ <span>标准价 <strong>¥199</strong></span>（完整五件套不拆版）</p>
+            <p class="cadpack-note tabular">满 20 名或第 15 天起按标准价。一次买断，含 v1.x 勘误更新。</p>
+            <p class="cadpack-note">微信人工交付离线资料和演示视频。</p>
+            <div class="tier-featured__actions">
+              <button type="button" class="btn btn--on-ink btn--full-mobile" data-copy-mode="custom"
+                data-copy-text="微信号：17742423824，暗号：自控包（领取免费试看版《CAD出图6项高频返工自查清单》）"
+                data-toast-text="已复制微信号与暗号「自控包」，打开微信发送即可免费领试看清单">
+                <span data-copy-label>领 6 项免费试看 · 复制微信号与「自控包」</span>
+              </button>
+              <a class="btn btn--on-ink-ghost btn--full-mobile" href="#cashier">去收银台核对价格与付款方式</a>
+            </div>
+          </article>
+          <details class="cadpack-detail">
+            <summary>查看五件套交付清单、演练与签审边界</summary>
+            <div class="pricing-stack">
+              <div class="spec-strip" aria-label="工作流包规格">
+                <div class="spec-strip__item"><span class="spec-strip__label">适用职业</span><strong class="spec-strip__val">自控预算 / 成套</strong><small>电气报价、BOQ 与 CAD 出图复核</small></div>
+                <div class="spec-strip__item"><span class="spec-strip__label">提示词 / 模板 / 自查项</span><strong class="spec-strip__val tabular">20 + 5 + 30</strong><small>含操作指南与演练交班表</small></div>
+                <div class="spec-strip__item"><span class="spec-strip__label">运行与保密</span><strong class="spec-strip__val">零代码</strong><small>Excel / WPS，先脱敏，或使用本地离线模型</small></div>
+              </div>
+              <div class="cadpack-split">
+                <article><h3>AI 整理与交叉核对</h3><ul>
+                  <li>跨图提取设备净量，按路径分段核算线缆，展开套件排重（18–20）。</li>
+                  <li>清标找漏项、核对单位换算，检查设备与模块点型（04–09）。</li>
+                  <li>按位号追到端子，整理开图与试印缺陷，起草接口条款和澄清函（10–17）。</li>
+                </ul></article>
+                <article><h3>表格复算，工程师签审</h3><ul>
+                  <li>将 CSV 导入 Excel / WPS，按指南设置公式复算税额与含税合计。缺价或税率异常时标记「待核」。</li>
+                  <li>模型输出先按纯文本粘贴到「建议」页。30 项自查逐项填 PASS / FAIL 和证据号。</li>
+                  <li>用清册号串联报价、会审和竣工移交记录，由授权工程师审核后对外报价、发图。</li>
+                </ul></article>
+              </div>
+              <article class="data-card">
+                <div class="data-card__header"><h2 class="data-card__title">完整五件套交付清单 <span class="mono">v1.0 · 2026-12</span></h2></div>
+                <div class="scroll-tip">样例均为虚构工程数据 · 左右滑动查看完整列</div>
+                <div class="table-scroll" tabindex="0" role="region" aria-label="五件套文件、内容及格式">
+                  <table class="bench-table">
+                    <thead><tr><th scope="col">件号</th><th scope="col">模块与文件</th><th scope="col">工程用途</th><th scope="col">格式与交付</th></tr></thead>
+                    <tbody>
+                      <tr><td>00</td><td>免费试看<br><code>00-免费试看-CAD出图6项高频返工自查清单.md</code></td><td>报价拆解四步，发图前勾查三表、电压、端子、启动与线缆、安全回路、装配散热。</td><td>单页清单，可单独领取</td></tr>
+                      <tr><td>01</td><td>20 条提示词<br><code>01-prompts/README.md</code> 与 01–20</td><td>报价、选型、清标、技术协议、答疑、CAD 自查与 BOQ 统计 7 个场景；缺证时标为「未提供」。</td><td>索引 + 20 份 Markdown</td></tr>
+                      <tr><td>02</td><td>5 套双格式模板<br><code>02-templates/01–05</code></td><td>报价单、BOQ、技术协议、会审、竣工目录依次为 16、15、12、14、15 列。工作簿公式按 Markdown 说明设置。</td><td>5 份 Markdown + 5 份 UTF-8 BOM CSV</td></tr>
+                      <tr><td>03</td><td>CAD / DXF 出图自查<br><code>03-cad-selfcheck-checklist.md</code></td><td>C01–C30 覆盖资料定位、回路、数量、图面试印及交换交付，逐项记录 PASS / FAIL、证据号与复验结果。</td><td>Markdown 自查表</td></tr>
+                      <tr><td>04</td><td>表格 + AI 操作指南<br><code>04-ai-and-sheet-workflow-guide.md</code></td><td>复算两台变送器和 30 米线缆的虚构报价 528.00 元，追查 C08 缺端子，登记会审并交班。</td><td>Markdown 演练手册</td></tr>
+                      <tr><td>05</td><td>3 分钟全流程实操演示</td><td>对应操作指南中的报价复算、端子查漏与交班演练。</td><td>1080p MP4 · 单独视频文件</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+              <article class="tier-free" aria-label="免费试看">
+                <div class="tier-free__main">
+                  <span class="tier-tag">先试后买 · 免费试看 · <span class="mono">¥0</span></span>
+                  <h3 class="tier-free__title">CAD 出图 6 项高频返工自查清单</h3>
+                  <p class="tier-free__desc">加微信 <span class="mono">17742423824</span> 发暗号「自控包」，先拿一张自己的图逐项试勾。</p>
+                </div>
+                <button type="button" class="btn btn--secondary btn--full-mobile" data-copy-mode="custom"
+                data-copy-text="微信号：17742423824，暗号：自控包（领取免费试看版《CAD出图6项高频返工自查清单》）"
+                data-toast-text="已复制微信号与暗号「自控包」，打开微信发送即可免费领试看清单">
+                  <span data-copy-label>复制微信号与暗号「自控包」免费领</span>
+                </button>
+              </article>
+              <button type="button" class="btn btn--secondary btn--full-mobile" data-copy-mode="custom"
+                data-copy-text="微信号：17742423824，暗号：自控包（核对《电气自控 AI 报价与出图工作流包 v1》完整五件套与当前价格）"
+                data-toast-text="已复制微信号与暗号「自控包」，请添加微信核对整套交付">
+                <span data-copy-label>复制微信号与暗号「自控包」核对五件套</span>
+              </button>
+              <div class="cadpack-boundary"><strong>交付与签审边界</strong> · 内容截至 <span class="mono">2026-12</span>。演练编号、价格与税率均为虚构示例。包内仅收录原创作业资料；标准的适用版本以项目合同和审图要求为准。设计签章、报价与商务审批由授权人员负责。</div>
+              <p class="cadpack-bridge">需要独立报价软件或厂内物料库，可看<a href="#cad-studio">电气自控报价台 v6.0 Studio</a>（单机 ¥1,980 起 / 企业定制 ¥8,000 起）。核心图纸要求断网处理，可看<a href="?src=direct#hero">Mac Studio 本地知识库方案</a>。</p>
+            </div>
+          </details>
+        </div>
+      </template>
+    </section>
+
     <section id="cad-studio">
       <div class="wrap">
         <div class="section-head">
@@ -2197,6 +2330,12 @@
     "keyword": "直达",
     "displayBadge": "随性人啊 · 本地 AI 与工程自动化实测服务",
     "heroTip": "专注 Mac 本地大模型/防泄密私有知识库落地与《电气自控报价台 v6.0》工程提效工具。加微信 17742423824 备注「直达」可免费领选配避坑清单、解锁 ¥199 配置包或预约 1v1 演示。"
+  },
+  "cadpack": {
+    "keyword": "自控包",
+    "focusMode": "cadpack",
+    "displayBadge": "专属通道 · 电气自控 AI 报价与出图工作流包 v1（¥99 尝鲜 / ¥199 标准）",
+    "heroTip": "预算员按清册核量，成套工程师按位号查漏。发暗号「自控包」可免费领取 CAD 出图 6 项高频返工自查清单；完整五件套一次买断，前 20 名 / 首 14 天 ¥99，满 20 名或第 15 天起 ¥199。付款前请微信核对五件套交付内容与当前价格。"
   }
 }</script>
   <script>
@@ -2213,6 +2352,57 @@
       var activeSrc = route.keyword;
       document.getElementById('displayBadge').textContent = route.displayBadge;
       document.getElementById('heroTip').textContent = route.heroTip;
+
+      function activateCadpack() {
+        var main = document.getElementById('main');
+        var hero = document.getElementById('hero');
+        var pack = document.getElementById('cad-workflow-pack');
+        var cashier = document.getElementById('cashier');
+        var view = document.getElementById('cadpack-view');
+        document.body.dataset.activeRoute = 'cadpack';
+        pack.replaceChildren(view.content);
+        pack.hidden = false;
+        pack.setAttribute('aria-labelledby', 'cadpack-title');
+        main.insertBefore(pack, hero);
+        main.insertBefore(cashier, hero);
+        pack.querySelector('.cadpack-detail .pricing-stack').prepend(hero.querySelector('.route-line'));
+
+        // 旧产品通过各自的来源页咨询，避免同一个收银台承接两种交付。
+        hero.remove();
+        document.getElementById('benchmarks').remove();
+        document.getElementById('pricing').remove();
+        var studio = document.getElementById('cad-studio');
+        var studioLink = document.createElement('a');
+        studioLink.href = '?src=bz_cad#cad-studio';
+        studioLink.className = 'btn btn--signal btn--full-mobile';
+        studioLink.textContent = '前往报价台专页预约软件演示';
+        studio.querySelector('.cad-actions').replaceChildren(studioLink);
+        studio.querySelector('.cad-actions__hint').textContent = '报价台软件另行授权，上方工作流包收银台仅供资料包核对。';
+        document.querySelector('.footer-decl').remove();
+
+        document.title = '电气自控 AI 报价与出图工作流包 v1 · 试看与交付';
+        document.querySelector('meta[name="description"]').content = route.heroTip;
+        document.querySelector('.bench-stamp > span:last-child').textContent = '2026-12 基准 · 电气自控 AI 报价与出图工作流包 v1.0';
+        document.querySelector('.src-capsule__text > span:last-child').textContent = '· 微信发暗号领免费试看清单';
+        cashier.querySelector('.section-title').textContent = '工作流包收银台';
+        cashier.querySelector('.section-desc').textContent = '免费试看只需发暗号。购买前请微信确认当前档位、收款人和五件套交付内容。';
+        cashier.querySelector('.qr-panel__label').textContent = '微信扫码支付 · 完整五件套（尝鲜期 ¥99 / 标准期 ¥199）';
+        cashier.querySelector('#wechatPayQrImg').alt = '电气自控工作流包微信收款码，付款前请先核对交付与当前价格';
+        cashier.querySelector('#qrFrame').classList.add('is-missing');
+        cashier.querySelector('.qr-placeholder__title').textContent = '收款码暂未显示，请微信索码';
+        cashier.querySelector('.qr-placeholder__path').textContent = '微信 ' + WECHAT_ID;
+        cashier.querySelector('.qr-placeholder__size').textContent = '发送「自控包」核对金额并索取收款码';
+        cashier.querySelector('.qr-panel__memo').innerHTML = '付款备注：<strong data-src-code></strong><br>仅领免费试看也使用同一暗号';
+        var titles = cashier.querySelectorAll('.step-title');
+        var steps = cashier.querySelectorAll('.step-desc');
+        titles[0].textContent = '先核对档位与收款码';
+        steps[0].innerHTML = '前 20 名 / 首 14 天按 ¥99，满 20 名或第 15 天起按 ¥199。微信扫码支付并备注「<strong class="mono" data-src-code></strong>」。未见码时请先加微信索码。';
+        steps[1].textContent = '复制微信号 ' + WECHAT_ID + ' 添加好友，发送付款截图与暗号「自控包」。免费领取 6 项试看清单只需发送暗号。';
+        titles[2].textContent = '核验后领取完整五件套';
+        steps[2].textContent = '核验付款后，10 分钟内发送完整五件套（离线资料与演示视频）和上手指引。23:00–07:00 的夜间订单，次日 07:30 前优先发出。';
+      }
+
+      if (route.focusMode === 'cadpack') activateCadpack();
 
       // 同步全页所有 data-src-code 节点
       var srcNodes = document.querySelectorAll('[data-src-code]');
